@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDENTIQO — Luxury Café Branding</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4B8;
+            --dark: #0A0A0A;
+            --dark-gray: #1A1A1A;
+            --mid-gray: #2A2A2A;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--dark);
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        ::selection {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        /* CURSOR */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.1s ease;
+            will-change: transform;
+        }
+
+        .cursor-follower {
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.15s ease;
+            will-change: transform;
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            background: rgba(10, 10, 10, 0.8);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.3s;
+        }
+
+        nav.scrolled {
+            padding: 1rem 4%;
+            background: rgba(10, 10, 10, 0.95);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 5px;
+            color: var(--gold);
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.4s;
+        }
+
+        .logo:hover::after {
+            width: 100%;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--gold);
+        }
+
+        .nav-menu a:hover::before {
+            width: 100%;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 8rem 4% 4rem;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+            animation: bgShift 20s ease-in-out infinite;
+        }
+
+        @keyframes bgShift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.05); }
+        }
+
+        .grain {
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            opacity: 0.6;
+            animation: grainMove 8s steps(10) infinite;
+        }
+
+        @keyframes grainMove {
+            0%, 100% { transform: translate(0, 0); }
+            10% { transform: translate(-5%, -10%); }
+            30% { transform: translate(3%, -15%); }
+            50% { transform: translate(-5%, 5%); }
+            70% { transform: translate(10%, 10%); }
+            90% { transform: translate(-10%, 5%); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 1400px;
+        }
+
+        .hero-label {
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            animation: fadeIn 1s ease backwards;
+        }
+
+        .hero-title {
+            font-size: clamp(3.5rem, 9vw, 9rem);
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 2rem;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, #fff 0%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInScale 1.2s ease backwards;
+        }
+
+        .hero-title span {
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 2.5vw, 2.2rem);
+            color: rgba(255,255,255,0.5);
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            animation: fadeInScale 1.2s ease 0.2s backwards;
+        }
+
+        .hero-tagline {
+            font-size: clamp(1rem, 1.5vw, 1.3rem);
+            color: rgba(255,255,255,0.3);
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            animation: fadeInScale 1.2s ease 0.3s backwards;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 1.5rem 3.5rem;
+            background: var(--gold);
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInScale 1.2s ease 0.5s backwards;
+            transition: all 0.4s;
+            border: 2px solid var(--gold);
+        }
+
+        .hero-cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: #fff;
+            transform: translateX(-100%) skewX(-15deg);
+            transition: transform 0.6s;
+        }
+
+        .hero-cta:hover::before {
+            transform: translateX(0) skewX(-15deg);
+        }
+
+        .hero-cta span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-cta:hover {
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.5);
+            transform: translateY(-3px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 4rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255,255,255,0.3);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, 15px); }
+        }
+
+        /* FLOATING CONTACT BUTTON */
+        .floating-contact {
+            position: fixed;
+            bottom: 2.5rem;
+            right: 2.5rem;
+            z-index: 999;
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .floating-contact.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .floating-contact-btn {
+            padding: 1rem 2rem;
+            background: var(--gold);
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            border: 2px solid var(--gold);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .floating-contact-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #fff, var(--gold-light));
+            transform: translateX(-100%) skewX(-10deg);
+            transition: transform 0.5s;
+        }
+
+        .floating-contact-btn:hover::before {
+            transform: translateX(0) skewX(-10deg);
+        }
+
+        .floating-contact-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .floating-contact-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.5);
+        }
+
+        .contact-icon-float {
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* SECTION BASE */
+        section {
+            padding: 6rem 4%;
+            position: relative;
+        }
+
+        .section-label {
+            font-size: 0.9rem;
+            color: var(--gold);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s;
+        }
+
+        .section-label.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 6vw, 6rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .section-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* SERVICES */
+        .services-intro {
+            max-width: 800px;
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.8;
+            margin-bottom: 5rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2px;
+            background: rgba(212, 175, 55, 0.1);
+            margin-top: 5rem;
+        }
+
+        .service {
+            background: var(--dark-gray);
+            padding: 4rem 3rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+        }
+
+        .service::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--gold), transparent);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .service::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212,175,55,0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .service:hover::before {
+            opacity: 0.05;
+        }
+
+        .service:hover::after {
+            opacity: 1;
+        }
+
+        .service:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(212, 175, 55, 0.2);
+        }
+
+        .service-number {
+            font-size: 5rem;
+            font-weight: 700;
+            color: rgba(212, 175, 55, 0.15);
+            line-height: 1;
+            margin-bottom: 1rem;
+            transition: all 0.5s;
+        }
+
+        .service:hover .service-number {
+            color: rgba(212, 175, 55, 0.3);
+            transform: translateX(10px);
+        }
+
+        .service h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+            transition: all 0.3s;
+        }
+
+        .service:hover h3 {
+            color: var(--gold);
+        }
+
+        .service p {
+            color: rgba(255,255,255,0.6);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* CTA BANNER */
+        .cta-banner {
+            margin: 8rem 0;
+            padding: 6rem 4rem;
+            background: linear-gradient(135deg, var(--dark-gray) 0%, var(--mid-gray) 100%);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212,175,55,0.1) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .cta-banner-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-banner h3 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .cta-banner p {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 2.5rem;
+        }
+
+        /* PORTFOLIO */
+        .portfolio {
+            background: var(--dark-gray);
+        }
+
+        .portfolio-showcase {
+            margin-top: 5rem;
+            display: grid;
+            gap: 6rem;
+        }
+
+        .portfolio-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .portfolio-item:nth-child(even) {
+            direction: rtl;
+        }
+
+        .portfolio-item:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .portfolio-image {
+            position: relative;
+            aspect-ratio: 16/11;
+            overflow: hidden;
+            background: var(--mid-gray);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .portfolio-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.4), transparent);
+            opacity: 0;
+            transition: opacity 0.6s;
+            z-index: 2;
+        }
+
+        .portfolio-item:hover .portfolio-image::before {
+            opacity: 1;
+        }
+
+        .portfolio-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            filter: grayscale(30%);
+        }
+
+        .portfolio-item:hover .portfolio-image img {
+            transform: scale(1.1);
+            filter: grayscale(0%);
+        }
+
+        .portfolio-info h3 {
+            font-size: clamp(2.5rem, 4vw, 4rem);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .portfolio-tags {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 0.6rem 1.5rem;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--gold);
+            transition: all 0.3s;
+        }
+
+        .tag:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .portfolio-info p {
+            color: rgba(255,255,255,0.6);
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .portfolio-result {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: -0.02em;
+        }
+
+        /* STATS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 6rem;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--dark-gray);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--gold), transparent);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .stat:hover::before {
+            opacity: 0.05;
+        }
+
+        .stat:hover {
+            background: var(--mid-gray);
+            border-color: var(--gold);
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .stat-number {
+            font-size: 5rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.5);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        /* CONTACT */
+        .contact {
+            background: var(--dark-gray);
+        }
+
+        .contact-container {
+            margin-top: 5rem;
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 6rem;
+        }
+
+        .contact-info h3 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .contact-info p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.8;
+            margin-bottom: 3rem;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--mid-gray);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s;
+        }
+
+        .contact-method:hover {
+            border-color: var(--gold);
+            transform: translateX(10px);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-method-info strong {
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            letter-spacing: 1px;
+        }
+
+        .contact-method-info span {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            width: 60px;
+            height: 60px;
+            background: var(--mid-gray);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--gold);
+            font-size: 1.3rem;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--gold);
+            color: var(--dark);
+            transform: translateY(-5px) rotate(5deg);
+        }
+
+        .contact-form {
+            background: var(--mid-gray);
+            padding: 4rem;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-form::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212,175,55,0.05) 0%, transparent 70%);
+        }
+
+        .form-header {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .form-header h4 {
+            font-size: 2rem;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: rgba(255,255,255,0.5);
+            font-size: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            background: var(--dark-gray);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: var(--dark);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.4rem;
+            background: var(--gold);
+            border: 2px solid var(--gold);
+            color: var(--dark);
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: #fff;
+            transform: translateY(100%);
+            transition: transform 0.4s;
+        }
+
+        .submit-btn:hover::before {
+            transform: translateY(0);
+        }
+
+        .submit-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .submit-btn:hover {
+            box-shadow: 0 15px 50px rgba(212, 175, 55, 0.5);
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 5rem 4%;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            color: rgba(255,255,255,0.4);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 6px;
+            color: var(--gold);
+            margin-bottom: 2rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .portfolio-item,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 6rem 5%;
+            }
+
+            .hero {
+                min-height: 90vh;
+            }
+
+            .contact-form {
+                padding: 2.5rem;
+            }
+
+            .marquee span {
+                font-size: 2rem;
+            }
+
+            .cta-banner {
+                padding: 4rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+    <div class="grain"></div>
+
+    <nav id="navbar">
+        <div class="logo">IDENTIQO</div>
+        <ul class="nav-menu">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Work</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- FLOATING CONTACT BUTTON -->
+    <div class="floating-contact" id="floatingContact">
+        <a href="#contactForm" class="floating-contact-btn">
+            <span class="contact-icon-float">✉️</span>
+            <span>Let's Talk</span>
+        </a>
+    </div>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-label">Premium Café Branding</div>
+            <h1 class="hero-title">
+                <span>BRANDS</span>
+                <span>THAT</span>
+                <span>COMMAND</span>
+                <span>ATTENTION</span>
+            </h1>
+            <p class="hero-subtitle">We don't just build brands—we engineer desire</p>
+            <p class="hero-tagline">Transforming cafés into cultural landmarks</p>
+            <a href="#contact" class="hero-cta"><span>Start Your Transformation</span></a>
+        </div>
+        <div class="scroll-indicator">
+            <span>Explore</span>
+            <span>↓</span>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="section-label">Our Expertise</div>
+        <h2 class="section-title">SERVICES<br>ENGINEERED<br>FOR IMPACT</h2>
+        
+        <p class="services-intro">
+            We don't do cookie-cutter solutions. Every café has a story, and we're here to make sure yours commands attention, builds loyalty, and drives real business results.
+        </p>
+        
+        <div class="services-grid">
+            <div class="service">
+                <div class="service-number">01</div>
+                <h3>Premium Web Experiences</h3>
+                <p>Custom-coded websites that load instantly, convert aggressively, and reflect your brand's soul. No templates. No WordPress. Pure engineering.</p>
+            </div>
+            
+            <div class="service">
+                <div class="service-number">02</div>
+                <h3>Brand Identity Systems</h3>
+                <p>Complete visual languages that make your café instantly recognizable. From logo architecture to color psychology to typography systems.</p>
+            </div>
+            
+            <div class="service">
+                <div class="service-number">03</div>
+                <h3>Social Domination</h3>
+                <p>Strategic content that builds movements, not just followers. We create communities around your café that drive consistent foot traffic.</p>
+            </div>
+            
+            <div class="service">
+                <div class="service-number">04</div>
+                <h3>Customer Experience Design</h3>
+                <p>Loyalty systems, review optimization, and automated engagement architecture that turns first-time visitors into lifelong advocates.</p>
+            </div>
+            
+            <div class="service">
+                <div class="service-number">05</div>
+                <h3>Local Search Domination</h3>
+                <p>Own your market. We optimize every digital touchpoint so customers find you first, every single time they're looking for coffee.</p>
+            </div>
+            
+            <div class="service">
+                <div class="service-number">06</div>
+                <h3>Launch & Rebrand Campaigns</h3>
+                <p>Complete market takeovers. Website, brand identity, social strategy, PR coordination—orchestrated for maximum cultural impact.</p>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number">3x</div>
+                <div class="stat-label">Average Revenue Growth</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Client Retention Rate</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Dedicated Support</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="section-label">Let's Connect</div>
+        <h2 class="section-title">BUILD<br>SOMETHING<br>LEGENDARY</h2>
+        
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Ready to dominate your market?</h3>
+                <p>We only work with cafés that are serious about becoming category leaders. If that's you, let's talk about making it happen.</p>
+                
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-method-info">
+                            <strong>EMAIL</strong>
+                            <span>zodapemihika@gmail.com</span>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-method-info">
+                            <strong>PHONE</strong>
+                            <span>+91 8085048952</span>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-method-info">
+                            <strong>LOCATION</strong>
+                            <span>Kharadi, Pune, Maharashtra</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <a href="#" class="social-link" title="Instagram">📷</a>
+                    <a href="#" class="social-link" title="Facebook">f</a>
+                    <a href="#" class="social-link" title="LinkedIn">in</a>
+                    <a href="#" class="social-link" title="WhatsApp">💬</a>
+                </div>
+            </div>
+
+            <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="613cfb81-974c-4488-802d-2874b998e992">
+                
+                <div class="form-header">
+                    <h4>Start Your Transformation</h4>
+                    <p>Fill out the form below and we'll get back to you within 24 hours</p>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Your Name *</label>
+                        <input type="text" name="name" placeholder="John Doe" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" name="email" placeholder="john@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Café Name *</label>
+                        <input type="text" name="cafe_name" placeholder="Your café's name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" name="phone" placeholder="+91 XXXXX XXXXX" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Service Interest</label>
+                    <select name="service">
+                        <option value="">Select a service (optional)</option>
+                        <option value="web">Premium Website</option>
+                        <option value="brand">Brand Identity</option>
+                        <option value="social">Social Media</option>
+                        <option value="full">Complete Transformation</option>
+                        <option value="consult">Strategy Consultation</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Tell Us Your Vision</label>
+                    <textarea name="message" rows="6" placeholder="What are your goals? What challenges are you facing? What makes your café special? (Optional)"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Current Monthly Revenue</label>
+                    <select name="revenue">
+                        <option value="">Select range (optional)</option>
+                        <option value="under50k">Under ₹50,000</option>
+                        <option value="50k-2l">₹50,000 - ₹2,00,000</option>
+                        <option value="2l-5l">₹2,00,000 - ₹5,00,000</option>
+                        <option value="5l+">₹5,00,000+</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="submit-btn"><span>Submit Application</span></button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">IDENTIQO</div>
+        <p>© 2025 IDENTIQO — Engineering Demand for Cafés That Refuse to Be Ordinary</p>
+    </footer>
+
+    <script>
+        // Custom cursor with smooth performance
+        const cursor = document.getElementById('cursor');
+        const follower = document.getElementById('cursorFollower');
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+        let followerX = 0, followerY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateCursor() {
+            // Smooth cursor movement with easing
+            cursorX += (mouseX - cursorX) * 0.2;
+            cursorY += (mouseY - cursorY) * 0.2;
+            
+            followerX += (mouseX - followerX) * 0.08;
+            followerY += (mouseY - followerY) * 0.08;
+            
+            cursor.style.transform = `translate(${cursorX}px, ${cursorY}px)`;
+            follower.style.transform = `translate(${followerX}px, ${followerY}px)`;
+            
+            requestAnimationFrame(animateCursor);
+        }
+        
+        animateCursor();
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        const floatingContact = document.getElementById('floatingContact');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Show floating contact after scrolling past hero
+            if (window.scrollY > window.innerHeight * 0.5) {
+                floatingContact.classList.add('visible');
+            } else {
+                floatingContact.classList.remove('visible');
+            }
+        });
+
+        // Scroll reveal animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    if (entry.target.style.opacity !== undefined) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section-label, .section-title').forEach(el => {
+            observer.observe(el);
+        });
+
+        document.querySelectorAll('.service, .portfolio-item, .stat').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(50px)';
+            el.style.transition = 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission with Web3Forms
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const submitBtn = contactForm.querySelector('.submit-btn');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<span>Sending...</span>';
+                submitBtn.disabled = true;
+
+                const formData = new FormData(contactForm);
+                
+                try {
+                    const response = await fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        alert('Thank you for your application! We\'ll review your information and get back to you within 24 hours.');
+                        contactForm.reset();
+                    } else {
+                        alert('Oops! Something went wrong. Please try again or email us directly at zodapemihika@gmail.com');
+                    }
+                } catch (error) {
+                    alert('Oops! Something went wrong. Please try again or email us directly at zodapemihika@gmail.com');
+                }
+
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            });
+        }
+
+        // Hide cursor on mobile
+        if (window.innerWidth < 768) {
+            cursor.style.display = 'none';
+            follower.style.display = 'none';
+        }
+
+        // Parallax effect on hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroContent = document.querySelector('.hero-content');
+            if (heroContent && scrolled < window.innerHeight) {
+                heroContent.style.transform = `translateY(${scrolled * 0.5}px)`;
+                heroContent.style.opacity = 1 - (scrolled / window.innerHeight);
+            }
+        });
+    </script>
+</body>
+</html>
